@@ -178,24 +178,6 @@ function sonar(si){try{
 $('#musica').onclick=()=>sonar($('#musica').getAttribute('aria-pressed')!=='true');
 let sonaba=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){sonaba=$('#musica').getAttribute('aria-pressed')==='true';if(sonaba)sonar(false)}else if(sonaba)sonar(true)});
 
-/* canción: reproductor de SoundCloud (no pide cuenta); si no carga, queda una tarjeta que la abre en YouTube.
-   La cajita musical se calla mientras suena y luego vuelve */
-{const v=$('#video'),yt=$('#enyoutube'),fr=document.createElement('iframe');let callada=false,puesto=false,fin=false,espera;
-fr.id='sc';fr.title='neo roneo, de rusowsky y LATIN MAFIA';fr.allow='autoplay; encrypted-media';
-const callar=()=>{if($('#musica').getAttribute('aria-pressed')==='true'){callada=true;sonar(false)}};
-const volver=()=>{if(callada){callada=false;sonar(true)}};
-const tarjeta=()=>{if(fin)return;fin=true;clearTimeout(espera);volver();fr.remove();yt.hidden=true;
-  const l=document.createElement('a');l.className='poster';l.href=yt.href;l.target='_blank';l.rel='noopener';
-  l.innerHTML='<svg viewBox="0 0 40 36" width="54" aria-hidden="true"><path d="M20 35C-8 16 3-6 20 8C37-6 48 16 20 35Z" fill="#c5203c"/><path d="M16 11.5v11l9-5.5Z" fill="#fff"/></svg><strong>neo roneo</strong><span>rusowsky y LATIN MAFIA</span><b>Tócala para escucharla</b>';v.append(l)};
-const poner=()=>{if(puesto)return;puesto=true;espera=setTimeout(tarjeta,15000);
-  fr.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(v.dataset.cancion)+'&visual=true&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&color=%23c5203c';v.append(fr);
-  const s=document.createElement('script');s.src='https://w.soundcloud.com/player/api.js';s.onerror=tarjeta;
-  s.onload=()=>{const w=SC.Widget(fr),E=SC.Widget.Events;
-    w.bind(E.READY,()=>{clearTimeout(espera);w.getCurrentSound(c=>{if(c&&c.policy==='BLOCK')tarjeta()})});
-    w.bind(E.ERROR,tarjeta);w.bind(E.PLAY,()=>{clearTimeout(espera);callar()});w.bind(E.PAUSE,volver);w.bind(E.FINISH,volver)};
-  document.head.append(s)};
-const cerca=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){cerca.disconnect();poner()}},{rootMargin:'900px 0px'});cerca.observe(v)}
-
 /* pantalla de carga: espera las ilustraciones y dura al menos unos segundos */
 document.body.classList.add('quieto');history.scrollRestoration='manual';scrollTo(0,0);
 if(!calma.matches)$$('h1 b').forEach(b=>b.style.opacity=0);
