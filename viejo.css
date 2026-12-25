@@ -1,0 +1,199 @@
+/* medidas fijas para navegadores sin min() ni clamp() (iOS 12 y 13.3): los demás ignoran este archivo */
+@supports not (width:min(1px,2px)){
+body{font:600 16.1px/1.5 Nunito,system-ui,sans-serif}
+h2{font-size:34.0px}
+.ola{height:50.0px}
+.pueblito{height:210.0px}
+.rama{height:140.1px}
+.colgante{height:253.5px}
+.fecha{font:400 36.7px/1 var(--t)}
+.iconos{width:292.5px;margin-top:26.7px}
+.barra{width:292.5px}
+#clave label{font:400 25.0px/1.1 var(--t)}
+#fecha{width:307.5px}
+.lista .colgante{height:180.1px}
+#carga .pueblito{height:160.1px}
+.luna{top:84.0px;width:56.0px;height:56.0px}
+.titulo{top:73.4px}
+h1{font-size:50.6px}
+.titulo p{font-size:17.0px}
+.arbol{height:380.2px;width:289.9px}
+.nieve-suelo{height:73.4px}
+#fotos{padding:40.0px 0 90.0px}
+.pista-fotos{padding:18px 26.0px 44px}
+.polaroid+.polaroid{margin-left:34.0px}
+.polaroid{--h:200.1px}
+#carta{padding:110.0px 0 60.0px}
+#sobre{width:315.0px}
+article{padding:118.0px 30.0px 90.0px;font:500 23.0px/1.35 var(--m)}
+.e1,.e2{width:135.0px}
+#cupones{padding:100.0px 0 80.0px}
+#final{padding:110.0px 0 70.0px}
+#final .pueblito{height:230.0px}
+#ositos{width:300.0px}
+#album img{width:auto;height:auto;max-width:90vw;max-height:80vh}
+@media(max-width:350px){
+body{font:600 16.0px/1.5 Nunito,system-ui,sans-serif}
+h2{font-size:34.0px}
+.ola{height:50.0px}
+.pueblito{height:210.0px}
+.rama{height:120.0px}
+.colgante{height:215.8px}
+.fecha{font:400 31.2px/1 var(--t)}
+.iconos{width:249.6px;margin-top:22.7px}
+.barra{width:249.6px}
+#clave label{font:400 25.0px/1.1 var(--t)}
+#fecha{width:262.4px}
+.lista .colgante{height:153.4px}
+#carga .pueblito{height:136.3px}
+.luna{top:84.0px;width:56.0px;height:56.0px}
+.titulo{top:66.0px}
+h1{font-size:44.0px}
+.titulo p{font-size:17.0px}
+.arbol{height:323.8px;width:246.9px}
+.nieve-suelo{height:70.0px}
+#fotos{padding:40.0px 0 90.0px}
+.pista-fotos{padding:18px 26.0px 44px}
+.polaroid+.polaroid{margin-left:34.0px}
+.polaroid{--h:190.0px}
+#carta{padding:110.0px 0 60.0px}
+#sobre{width:268.8px}
+article{padding:118.0px 25.6px 90.0px;font:500 23.0px/1.35 var(--m)}
+.e1,.e2{width:130.0px}
+#cupones{padding:100.0px 0 80.0px}
+#final{padding:110.0px 0 70.0px}
+#final .pueblito{height:230.0px}
+#ositos{width:256.0px}
+#album img{width:auto;height:auto;max-width:90vw;max-height:80vh}
+}
+@media(min-width:700px){
+body{font:600 19.0px/1.5 Nunito,system-ui,sans-serif}
+h2{font-size:46.1px}
+.ola{height:61.4px}
+.pueblito{height:261.1px}
+.rama{height:215.0px}
+.colgante{height:300.0px}
+.fecha{font:400 46.0px/1 var(--t)}
+.iconos{width:380.0px;margin-top:41.0px}
+.barra{width:380.0px}
+#clave label{font:400 34.0px/1.1 var(--t)}
+#fecha{width:330.0px}
+.lista .colgante{height:230.0px}
+#carga .pueblito{height:245.8px}
+.luna{top:123.0px;width:69.1px;height:69.1px}
+.titulo{top:112.6px}
+h1{font-size:86.0px}
+.titulo p{font-size:17.0px}
+.arbol{height:583.7px;width:445.1px}
+.nieve-suelo{height:112.6px}
+#fotos{padding:53.8px 0 92.2px}
+.pista-fotos{padding:18px 30.7px 44px}
+.polaroid+.polaroid{margin-left:34.0px}
+.polaroid{--h:307.2px}
+#carta{padding:110.0px 0 61.4px}
+#sobre{width:440.0px}
+article{padding:150.0px 61.4px 122.9px;font:500 23.0px/1.35 var(--m)}
+.e1,.e2{width:220.0px}
+#cupones{padding:100.0px 0 80.0px}
+#final{padding:110.0px 0 70.0px}
+#final .pueblito{height:276.5px}
+#ositos{width:460.0px}
+#album img{width:auto;height:auto;max-width:90vw;max-height:80vh}
+}
+@media(min-aspect-ratio:1/1){
+body{font:600 19.0px/1.5 Nunito,system-ui,sans-serif}
+h2{font-size:60.0px}
+.ola{height:81.9px}
+.pueblito{height:348.2px}
+.rama{height:161.3px}
+.rama{width:1500.0px;height:auto}
+.colgante{height:291.8px}
+.fecha{font:400 42.2px/1 var(--t)}
+.iconos{width:380.0px;margin-top:30.7px}
+.barra{width:380.0px}
+#clave label{font:400 34.0px/1.1 var(--t)}
+#fecha{width:330.0px}
+.lista .colgante{height:207.4px}
+#carga .pueblito{height:184.3px}
+.luna{top:92.0px;width:92.2px;height:92.2px}
+.titulo{top:84.5px}
+h1{font-size:64.5px}
+.titulo p{font-size:18.4px}
+.arbol{height:437.8px;width:333.8px}
+.nieve-suelo{height:84.5px}
+#inicio{min-height:420px}
+.titulo{left:51.2px;right:auto;width:46vw;padding:0;top:20vh}
+h1{font-size:69.6px}
+.arbol{left:73%;height:92vh;width:70.17vh;bottom:1vh}
+.luna{right:47%;top:8%}
+#inicio .pueblito{height:348.2px}
+#fotos{padding:71.7px 0 122.9px}
+.pista-fotos{padding:18px 41.0px 44px}
+.polaroid+.polaroid{margin-left:41.0px}
+.polaroid{--h:230.4px}
+#carta{padding:143.4px 0 81.9px}
+#sobre{width:440.0px}
+article{padding:150.0px 81.9px 130.0px;font:500 26.6px/1.35 var(--m)}
+.e1,.e2{width:220.0px}
+#cupones{padding:133.1px 0 102.4px}
+#final{padding:143.4px 0 92.2px}
+#final .pueblito{height:368.6px}
+#ositos{width:460.0px}
+#album img{width:auto;height:auto;max-width:90vw;max-height:80vh}
+}
+@media(min-aspect-ratio:1/1) and (max-height:480px){
+body{font:600 19.0px/1.5 Nunito,system-ui,sans-serif}
+h2{font-size:40.0px}
+.ola{height:53.4px}
+.pueblito{height:226.8px}
+.rama{height:120.0px}
+.colgante{height:142.5px}
+.fecha{font:400 30.0px/1 var(--t)}
+.iconos{width:380.0px;margin-top:15.0px}
+.barra{width:380.0px}
+#clave label{font:400 34.0px/1.1 var(--t)}
+#fecha{width:330.0px}
+.lista .colgante{height:101.2px}
+.lista .colgante,.lista .fecha{display:none}
+#carga.lista{justify-content:center}
+.lista .rama{height:70px}
+#clave{margin-top:56px;gap:6px}
+#fecha{height:52px}
+#carga .pueblito{height:130.0px}
+.colgante{height:32vh}
+.iconos{display:none}
+#carga .pueblito{opacity:.35}
+.fecha{font-size:24px}
+.luna{top:84.0px;width:60.0px;height:60.0px}
+.titulo{top:66.0px}
+h1{font-size:44.0px}
+.titulo p{font-size:17.0px}
+.arbol{height:213.8px;width:163.0px}
+.nieve-suelo{height:70.0px}
+.titulo{top:7vh!important}
+h1{font-size:12.5vh!important}
+.titulo p{margin-top:4px}
+#inicio{min-height:0!important}
+#inicio .pueblito{height:40vh!important}
+#inicio{min-height:420px}
+.titulo{left:33.4px;right:auto;width:46vw;padding:0;top:20vh}
+h1{font-size:45.4px}
+.arbol{left:73%;height:92vh;width:70.17vh;bottom:1vh}
+.luna{right:47%;top:8%}
+#inicio .pueblito{height:172.5px}
+#fotos{padding:46.7px 0 90.0px}
+.pista-fotos{padding:18px 26.7px 44px}
+.polaroid+.polaroid{margin-left:34.0px}
+.polaroid{--h:190.0px}
+#carta{padding:110.0px 0 60.0px}
+#sobre{width:440.0px}
+article{padding:133.4px 53.4px 106.7px;font:500 23.0px/1.35 var(--m)}
+.e1,.e2{width:220.0px}
+#cupones{padding:100.0px 0 80.0px}
+#final{padding:110.0px 0 70.0px}
+#final .pueblito{height:240.1px}
+#ositos{width:460.0px}
+#album img{width:auto;height:auto;max-width:90vw;max-height:80vh}
+}
+.pueblito{background-image:url(img/pueblo.png)}
+}
