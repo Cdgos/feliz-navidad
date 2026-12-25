@@ -16,6 +16,24 @@ const FOTOS=[
   ['13.webp',900,1200],
   ['14.webp',714,1200],
   ['15.webp',900,1200],
+  ['16.webp',900,1200],
+  ['17.webp',1200,900],
+  ['18.webp',900,1200],
+  ['19.webp',900,1200],
+  ['20.webp',1200,900],
+  ['21.webp',900,1200],
+  ['22.webp',900,1200],
+  ['23.webp',900,1200],
+  ['24.webp',900,1200],
+  ['25.webp',676,1200],
+  ['26.webp',900,1200],
+  ['27.webp',676,1200],
+  ['28.webp',900,1200],
+  ['29.webp',676,1200],
+  ['30.webp',1200,900],
+  ['31.webp',900,1200],
+  ['32.webp',1200,900],
+  ['33.webp',1200,900],
 ];
 /* ====== CLAVE: día, mes y año, solo números ====== */
 const CLAVE='30052026';
@@ -52,7 +70,7 @@ const verCuerda=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)
   const riel=div.firstChild,pista=riel.firstChild;
   fotos.forEach(([src,w,h],j)=>{const i=k*mitad+j,b=document.createElement('button');b.type='button';b.className='polaroid';b.setAttribute('aria-label',`Ver foto ${i+1} en grande`);
     b.style.cssText=`--a:${w/h};--r:${[-3,2.4,-1.8,3,-2.4][i%5]}deg;--d:${Math.min(j,5)*.18}s`;
-    const m=new Image();m.src='fotos/'+src;m.width=w;m.height=h;m.alt='';m.draggable=false;b.append(m);b.onclick=()=>ampliar(i);pista.append(b)});
+    const m=new Image();m.fetchPriority='low';m.src='fotos/'+src;m.width=w;m.height=h;m.alt='';m.draggable=false;b.append(m);b.onclick=()=>ampliar(i);pista.append(b)});
   const F={div,riel,pista,dir:k?-1:1,x:0,pausa:0,visible:false};FILAS.push(F);
   const parar=(ms=3000)=>F.pausa=performance.now()+ms;
   for(const ev of['touchstart','touchmove','touchend','wheel','pointerdown','focusin'])riel.addEventListener(ev,()=>parar(),{passive:true});
