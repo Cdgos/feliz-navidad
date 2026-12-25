@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Caveat:wght@500;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=6">
-<link rel="stylesheet" href="viejo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="viejo.css?v=7">
 <script>document.documentElement.classList.add('js');
 /* si el celular no entiende WebP, usa la copia en JPG o PNG */
 addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\.webp$/.test(i.src)){document.documentElement.classList.add('sinwebp');i.src=i.src.replace(/webp$/,/\/img\//.test(i.src)?'png':'jpg')}},true)</script>
@@ -38,7 +38,7 @@ addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\.
 
   </div>
   <form id="clave" hidden>
-    <label for="fecha">¿Qué día empezó lo nuestro, mi princesa?</label>
+    <label for="fecha">¿Cuál es nuestra fecha de novios, mi princesa?</label>
     <input id="fecha" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="día-mes-año" aria-describedby="aviso">
     <p id="aviso" aria-live="polite">Solo números, los guiones se ponen solitos</p>
     <button id="entrar">Abrir mi regalo</button>
@@ -122,11 +122,11 @@ addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\.
     <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V60Q1290 118 1110 66Q930 18 740 74Q540 128 340 66Q170 20 0 84Z" fill="#f9c6d1"/></svg>
     <div class="texto ver">
       <h2>Una canción para ti</h2>
-      <p>Dale play, mi vida, y escucha la letra.</p>
+      <p>Dale play, mi vida.</p>
     </div>
-    <!-- ====== LOS VIDEOS: códigos que van después de "v=" en YouTube, se usa el primero que no esté bloqueado ====== -->
-    <div class="tele ver"><div id="video" data-ids="11YC-hBjQLk bkr-mwpfrYQ v6VQDZ17J40 PSTBXt6t6mU Qd4Jy3Gx0Yc Jy8QO2vlF_Q uEXDe_3WfUQ"></div></div>
-    <p class="texto"><a id="enyoutube" target="_blank" rel="noopener">Si no suena aquí, ábrela en YouTube</a></p>
+    <!-- ====== LA CANCIÓN: enlace de SoundCloud ====== -->
+    <div class="tele ver"><div id="video" data-cancion="https://soundcloud.com/rusowsky/neo-roneo"></div></div>
+    <p class="texto"><a id="enyoutube" href="https://www.youtube.com/watch?v=11YC-hBjQLk" target="_blank" rel="noopener">Ver la letra en YouTube</a></p>
   </section>
 
   <section id="final">
@@ -143,6 +143,6 @@ addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\.
 <dialog id="grande" aria-label="Fotos en grande"><div id="album"></div>
 <button id="ant" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="sig" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button id="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
