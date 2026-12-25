@@ -178,14 +178,24 @@ function sonar(si){try{
 $('#musica').onclick=()=>sonar($('#musica').getAttribute('aria-pressed')!=='true');
 let sonaba=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){sonaba=$('#musica').getAttribute('aria-pressed')==='true';if(sonaba)sonar(false)}else if(sonaba)sonar(true)});
 
-/* video de YouTube: se carga al acercarse; la cajita musical se calla mientras suena y luego vuelve */
-{const v=$('#video'),id=v.dataset.id,fr=document.createElement('iframe');let callada=false,puesto=false;
-$('#enyoutube').href='https://www.youtube.com/watch?v='+id;
+/* video de YouTube: si la disquera bloquea uno, prueba el siguiente; si bloquea todos, deja un botón para abrirla en YouTube.
+   La cajita musical se calla mientras suena y luego vuelve */
+{const v=$('#video'),ids=v.dataset.ids.split(' '),fr=document.createElement('iframe'),tapa=document.createElement('div');let k=0,callada=false,puesto=false,reloj2,tocado=false;
+const enlace=()=>$('#enyoutube').href='https://www.youtube.com/watch?v='+ids[0];enlace();
+tapa.className='tapa';tapa.hidden=true;
 fr.id='yt';fr.title='Video con la letra de neo roneo, de rusowsky y LATIN MAFIA';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';
+const volver=()=>{if(callada){callada=false;sonar(true)}};
 const estado=e=>{const suena=$('#musica').getAttribute('aria-pressed')==='true';
-  if((e===1||e===3)&&suena){callada=true;sonar(false)}else if((e===2||e===0)&&callada){callada=false;sonar(true)}};
-const poner=()=>{if(puesto)return;puesto=true;fr.src=`https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;v.append(fr);
-  window.onYouTubeIframeAPIReady=()=>new YT.Player(fr,{events:{onStateChange:e=>estado(e.data)}});
+  if(e===1||e===5)tapa.hidden=true;
+  if((e===1||e===3)&&suena){callada=true;sonar(false)}else if(e===2||e===0)volver()};
+const rendirse=()=>{clearTimeout(reloj2);volver();fr.remove();tapa.hidden=true;$('#enyoutube').hidden=true;
+  const l=document.createElement('a');l.className='poster';l.href=$('#enyoutube').href;l.target='_blank';l.rel='noopener';
+  l.innerHTML='<svg viewBox="0 0 40 36" width="54" aria-hidden="true"><path d="M20 35C-8 16 3-6 20 8C37-6 48 16 20 35Z" fill="#c5203c"/><path d="M16 11.5v11l9-5.5Z" fill="#fff"/></svg><strong>neo roneo</strong><span>rusowsky y LATIN MAFIA</span><b>Tócala para escucharla</b>';v.append(l)};
+const falla=e=>{tocado=tocado||document.activeElement===fr;if(++k>=ids.length)return rendirse();
+  tapa.textContent='Buscando nuestra canción…';tapa.hidden=false;clearTimeout(reloj2);reloj2=setTimeout(()=>tapa.hidden=true,6000);
+  e.target[tocado?'loadVideoById':'cueVideoById'](ids[k])};
+const poner=()=>{if(puesto)return;puesto=true;fr.src=`https://www.youtube.com/embed/${ids[0]}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;v.append(fr,tapa);
+  window.onYouTubeIframeAPIReady=()=>new YT.Player(fr,{events:{onStateChange:e=>estado(e.data),onError:falla}});
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)};
 const cerca=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){cerca.disconnect();poner()}},{rootMargin:'900px 0px'});cerca.observe(v)}
 
