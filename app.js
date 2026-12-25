@@ -176,6 +176,17 @@ function sonar(si){try{
 $('#musica').onclick=()=>sonar($('#musica').getAttribute('aria-pressed')!=='true');
 let sonaba=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){sonaba=$('#musica').getAttribute('aria-pressed')==='true';if(sonaba)sonar(false)}else if(sonaba)sonar(true)});
 
+/* video de YouTube: se carga al acercarse; la cajita musical se calla mientras suena y luego vuelve */
+{const v=$('#video'),id=v.dataset.id,fr=document.createElement('iframe');let callada=false,puesto=false;
+$('#enyoutube').href='https://www.youtube.com/watch?v='+id;
+fr.id='yt';fr.title='Video con la letra de neo roneo, de rusowsky y LATIN MAFIA';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';
+const estado=e=>{const suena=$('#musica').getAttribute('aria-pressed')==='true';
+  if((e===1||e===3)&&suena){callada=true;sonar(false)}else if((e===2||e===0)&&callada){callada=false;sonar(true)}};
+const poner=()=>{if(puesto)return;puesto=true;fr.src=`https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;v.append(fr);
+  window.onYouTubeIframeAPIReady=()=>new YT.Player(fr,{events:{onStateChange:e=>estado(e.data)}});
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)};
+const cerca=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){cerca.disconnect();poner()}},{rootMargin:'900px 0px'});cerca.observe(v)}
+
 /* pantalla de carga: espera las ilustraciones y dura al menos unos segundos */
 document.body.classList.add('quieto');history.scrollRestoration='manual';scrollTo(0,0);
 if(!calma.matches)$$('h1 b').forEach(b=>b.style.opacity=0);

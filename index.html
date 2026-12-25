@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Caveat:wght@500;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=3">
-<link rel="stylesheet" href="viejo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="viejo.css?v=4">
 <script>document.documentElement.classList.add('js');
 /* si el celular no entiende WebP, usa la copia en JPG o PNG */
 addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\.webp$/.test(i.src)){document.documentElement.classList.add('sinwebp');i.src=i.src.replace(/webp$/,/\/img\//.test(i.src)?'png':'jpg')}},true)</script>
@@ -117,11 +117,22 @@ addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\.
     <div class="boletas"></div>
   </section>
 
-  <section id="final">
+  <section id="cancion">
     <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V60Q1290 118 1110 66Q930 18 740 74Q540 128 340 66Q170 20 0 84Z" fill="#f9c6d1"/></svg>
     <div class="texto ver">
-      <h2>Feliz Navidad, mi vida</h2>
-      <p>La primera de todas las que nos faltan.</p>
+      <h2>Una canción para ti</h2>
+      <p>Dale play, mi vida, y escucha la letra.</p>
+    </div>
+    <!-- ====== EL VIDEO: el código que va después de "v=" en el enlace de YouTube ====== -->
+    <div class="tele ver"><div id="video" data-id="swHpw--S3d8"></div></div>
+    <p class="texto"><a id="enyoutube" target="_blank" rel="noopener">Si no suena aquí, ábrela en YouTube</a></p>
+  </section>
+
+  <section id="final">
+    <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V60Q1290 118 1110 66Q930 18 740 74Q540 128 340 66Q170 20 0 84Z" fill="#17533a"/></svg>
+    <div class="texto ver">
+      <h2>Te amo hoy y siempre, mi consentida</h2>
+      <p>Esta es la primera Navidad de todas las que nos faltan.</p>
     </div>
     <button id="ositos" type="button" aria-label="Lanzar corazones"><img src="img/ositos.webp" alt="Dos ositos con gorro de Navidad sosteniendo un corazón" width="832" height="704" loading="lazy"></button>
     <div class="pueblito"></div>
@@ -131,6 +142,6 @@ addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&/\.
 <dialog id="grande" aria-label="Fotos en grande"><div id="album"></div>
 <button id="ant" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="sig" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button id="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
