@@ -137,7 +137,9 @@ addEventListener('scroll',()=>{if(pide||calma.matches)return;pide=requestAnimati
 
 /* carta */
 let w=0;
-for(const p of $$('#texto-carta p'))p.replaceChildren(...p.textContent.trim().split(/\s+/).flatMap(t=>{const s=document.createElement('span');s.className='palabra';s.style.cssText='display:inline-block;--i:'+w++;s.textContent=t;return[s,' ']}));
+for(const p of $$('#texto-carta p'))p.replaceChildren(...p.textContent.trim().split(/\s+/).flatMap(t=>{const s=document.createElement('span');s.className='palabra';s.style.cssText='display:inline-block;--i:'+w++;s.textContent=t;
+  /* el corazón rosado no existe en celulares viejos: se dibuja */
+  if(t.includes('🩷'))s.innerHTML=t.replace('🩷','<svg class="rosa" viewBox="0 0 40 36" role="img" aria-label="corazón"><path d="M20 35C-8 16 3-6 20 8C37-6 48 16 20 35Z" fill="#ff7fae"/></svg>');return[s,' ']}));
 $('#sobre').onclick=e=>{const b=e.currentTarget;if(b.getAttribute('aria-expanded')==='true')return;b.setAttribute('aria-expanded','true');$('.pista').textContent='Escrita con todo mi corazón';
   setTimeout(()=>{b.style.display='none';$('#hoja').classList.add('abierta');$('#carta .texto').scrollIntoView({behavior:calma.matches?'auto':'smooth'})},calma.matches?0:1350)};
 
