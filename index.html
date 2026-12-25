@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz Navidad, mi princesa</title>
+<meta name="claude:search" content="Página romántica de Navidad en acuarela: pantalla de carga con una estrella del 25 de diciembre y una fecha como clave, árbol con luces y pueblito nevado, doble carrusel de fotos colgadas de cuerdas de luces, un sobre que se abre con una carta y cupones navideños. También: tarjeta de Navidad interactiva, carta digital de amor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Tienes un regalo de Navidad">
+<meta property="og:description" content="Ábrelo con sonido, mi princesa">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cdgos.github.io/feliz-navidad/">
+<meta property="og:image" content="https://cdgos.github.io/feliz-navidad/img/vista.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#2b2a6b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Caveat:wght@500;700&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div id="carga">
+  <img class="rama" src="img/guirnalda.webp" alt="">
+  <div class="colgante" aria-hidden="true">
+    <svg viewBox="0 0 160 300" width="160" height="300"><path d="M80 0V150" stroke="#c98a3a" stroke-width="3"/><circle cx="80" cy="148" r="7" fill="none" stroke="#c5203c" stroke-width="4"/><path d="M80 160L97 200L141 204L108 233L118 276L80 253L42 276L52 233L19 204L63 200Z" fill="#f6c95a" stroke="#f6c95a" stroke-width="9" stroke-linejoin="round"/><path d="M80 222L80 160L63 200ZM80 222L141 204L97 200ZM80 222L118 276L108 233ZM80 222L42 276L80 253ZM80 222L19 204L52 233Z" fill="#e5a93c" opacity=".55"/><text x="80" y="238" text-anchor="middle" font-size="42" fill="#b01c37" font-family="'Berkshire Swash',serif">25</text></svg>
+  </div>
+  <p class="fecha">de diciembre</p>
+  <img class="iconos" src="img/iconos.webp" alt="" width="976" height="195">
+  <div class="barra" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <div class="pie">
+    <p id="estado" aria-live="polite">Colgando las luces…</p>
+
+  </div>
+  <form id="clave" hidden>
+    <label for="fecha">¿Qué día empezó lo nuestro, mi princesa?</label>
+    <input id="fecha" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="día-mes-año" aria-describedby="aviso">
+    <p id="aviso" aria-live="polite">Solo números, los guiones se ponen solitos</p>
+    <button id="entrar">Abrir mi regalo</button>
+  </form>
+  <div class="pueblito"></div>
+</div>
+
+<button id="musica" type="button" aria-pressed="false" aria-label="Música">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="no" d="M3 3l18 18"/></svg>
+</button>
+<canvas id="nieve" aria-hidden="true"></canvas>
+
+<main>
+  <section id="inicio">
+    <div class="luna" data-p=".35"></div>
+    <div class="titulo">
+      <h1 aria-label="Feliz Navidad, mi princesa"><span>Feliz</span> <span>Navidad,</span> <span>mi princesa</span></h1>
+      <p>Nuestra primera Navidad juntos</p>
+    </div>
+    <div class="pueblito" data-p=".18"></div>
+    <div class="arbol">
+      <img src="img/arbol.webp" alt="Árbol de Navidad con nieve, moños y esferas" width="1080" height="1416">
+      <svg id="luces" viewBox="0 0 900 1180" aria-hidden="true"></svg>
+    </div>
+    <svg class="nieve-suelo" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q240 0 560 58Q900 118 1440 30V170H0Z" fill="#dfe6f6"/><path d="M0 110Q360 44 760 100Q1120 146 1440 82V170H0Z" fill="#fff"/></svg>
+    <a class="baja" href="#fotos" aria-label="Bajar a las fotos"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  </section>
+
+  <section id="fotos">
+    <div class="texto ver">
+      <h2>Nuestros momentos en luces</h2>
+      <p>Desliza y toca la que quieras ver en grande, mi vida.</p>
+    </div>
+    <div id="cuerdas"></div>
+  </section>
+
+  <section id="carta">
+    <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V60Q1290 118 1110 66Q930 18 740 74Q540 128 340 66Q170 20 0 84Z" fill="#fff"/></svg>
+    <div class="texto ver">
+      <h2>Una carta para ti</h2>
+      <p class="pista">Toca el sobre para abrirlo</p>
+    </div>
+    <button id="sobre" class="ver" type="button" aria-expanded="false" aria-controls="hoja" aria-label="Abrir la carta">
+      <svg viewBox="0 0 360 250" aria-hidden="true">
+        <rect y="20" width="360" height="230" rx="12" fill="#a11b3a"/>
+        <rect class="papel" x="24" y="34" width="312" height="190" rx="6" fill="#fffaf2"/>
+        <path d="M2 20L168 152L0 246Z" fill="#dd4562"/><path d="M358 20L192 152L360 246Z" fill="#d23a58"/>
+        <path d="M4 246L156 128Q180 112 204 128L356 246Q352 250 346 250H14Q8 250 4 246Z" fill="#e8566f"/>
+        <g class="solapa"><path d="M4 26Q8 20 14 20H346Q352 20 356 26L200 150Q180 164 160 150Z" fill="#c22a49"/></g>
+        <g class="sello"><circle cx="180" cy="146" r="30" fill="#f0b545"/><circle cx="180" cy="146" r="23" fill="none" stroke="#c98a2e" stroke-width="2.5"/><path d="M180 161C154 144 163 127 180 140C197 127 206 144 180 161Z" fill="#fff"/></g>
+      </svg>
+    </button>
+    <div id="hoja"><div class="recorte"><article>
+      <img class="e1" src="img/esquina.webp" alt="" loading="lazy">
+      <img class="e2" src="img/esquina.webp" alt="" loading="lazy">
+      <!-- ====== LA CARTA: cambia aquí el texto, un <p> por párrafo ====== -->
+      <div id="texto-carta">
+        <p>Nuestra primera Navidad juntos, y deseo que sea la primera de muchísimas más.</p>
+        <p>Han sido meses hermosos, pero también de pruebas, aprendizajes y momentos difíciles. Nos hemos conocido cada día un poquito más, con nuestras virtudes y también con nuestras peores versiones.</p>
+        <p>Y hoy, llegando a diciembre y celebrando un mes más juntos, solo puedo decirte que has sido de lo más bonito que me ha pasado.</p>
+        <p>Porque si algo tengo claro es que, sin importar cuántas veces tengamos que enfrentar dificultades, volvería a vivirlas, siempre que sea a tu lado.</p>
+        <p>Porque de eso se trata una vida juntos: de luchar, crecer, aprender y, sobre todo, seguir eligiéndonos.</p>
+        <p>Gracias por estar, por no soltar mi mano, por encontrar siempre las palabras que necesitamos y por elegirme incluso en los días difíciles.</p>
+        <p>Te volvería a elegir, en esta Navidad y en todas las vidas que nos toque compartir.</p>
+      </div>
+      <svg class="corazon" viewBox="0 0 40 36" width="40" height="36" aria-hidden="true"><path d="M20 35C-8 16 3-6 20 8C37-6 48 16 20 35Z" fill="#c5203c"/></svg>
+    </article></div></div>
+  </section>
+
+  <section id="cupones">
+    <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V50Q1200 110 960 62Q700 12 460 72Q220 126 0 58Z" fill="#4b2f6e"/></svg>
+    <div class="texto ver">
+      <h2>Cupones navideños</h2>
+      <p>Todos son para ti. Toca uno para canjearlo.</p>
+    </div>
+    <div class="boletas"></div>
+  </section>
+
+  <section id="final">
+    <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V60Q1290 118 1110 66Q930 18 740 74Q540 128 340 66Q170 20 0 84Z" fill="#f9c6d1"/></svg>
+    <div class="texto ver">
+      <h2>Feliz Navidad, mi vida</h2>
+      <p>La primera de todas las que nos faltan.</p>
+    </div>
+    <button id="ositos" type="button" aria-label="Lanzar corazones"><img src="img/ositos.webp" alt="Dos ositos con gorro de Navidad sosteniendo un corazón" width="832" height="704" loading="lazy"></button>
+    <div class="pueblito"></div>
+  </section>
+</main>
+
+<dialog id="grande" aria-label="Fotos en grande"><div id="album"></div>
+<button id="ant" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="sig" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
+<script src="app.js"></script>
+</body>
+</html>
